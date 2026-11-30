@@ -16,7 +16,7 @@ selected_papers: true
 social: true
 ---
 
-👋 Hello! I am an incoming Ph.D. candidate in the Department of Civil and Environmental Engineering at Northeastern University, advised by [Auroop Ganguly](https://sdslab.io/), where I am fortunate to be supported by an Alsaif Fellowship. Currently my work concerns remote observations of precipitation—their flaws and their applications. My research questions are fairly simple:
+👋 Hello! I am a first-year Ph.D. in the Department of Civil and Environmental Engineering at Northeastern University, advised by [Auroop Ganguly](https://sdslab.io/), where I am fortunate to be supported by an Alsaif Fellowship. Currently my work concerns remote observations of precipitation—their flaws and their applications. My research questions are fairly simple:
 
 1. Did it rain?
   * Identifying and quantifying sources of uncertainty in rainfall retrievals, particularly those developed for [ground radar networks](https://mrms.nssl.noaa.gov/).
