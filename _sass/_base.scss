@@ -1346,6 +1346,41 @@ ninja-keys::part(ninja-input-wrapper) {
   background: var(--global-bg-color);
 }
 
+// news
+.news {
+  .table-responsive {
+    border: 1px solid var(--global-news-border-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .table {
+    margin-bottom: 0;
+    color: var(--global-text-color);
+
+    tr {
+      background-color: var(--global-news-row-bg-color);
+
+      &:nth-child(even) {
+        background-color: var(--global-news-row-alt-bg-color);
+      }
+    }
+
+    tr + tr {
+      th,
+      td {
+        border-top: 1px solid var(--global-news-border-color);
+      }
+    }
+
+    th,
+    td {
+      padding: 0.6rem 1rem;
+      vertical-align: top;
+    }
+  }
+}
+
 // newsletter
 .newsletter-form-container {
   margin-bottom: 20px;
