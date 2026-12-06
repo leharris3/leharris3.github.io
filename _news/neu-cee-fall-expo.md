@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-:round_pushpin: Presented our [poster]({{ '/assets/pdf/2026-neu-cee-fall-expo-poster.pdf' | relative_url }}) "Correcting Radar Rainfall Biases across CONUS with Product Error Networks" at the Northeastern CEE Fall Research Expo!
+Presented our [poster]({{ '/assets/pdf/2026-neu-cee-fall-expo-poster.pdf' | relative_url }}) "Correcting Radar Rainfall Biases across CONUS with Product Error Networks" at the Northeastern CEE Fall Research Expo!

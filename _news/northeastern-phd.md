@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-:mortar_board: Started my Ph.D. in Interdisciplinary Engineering at Northeastern University in Boston!
+Started my Ph.D. in Interdisciplinary Engineering at Northeastern University in Boston!
