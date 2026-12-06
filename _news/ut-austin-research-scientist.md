@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Started as a Research Scientist I at the Jackson School of Geosciences, UT Austin.
+Started as a Research Scientist I at the Jackson School of Geosciences, UT Austin

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-:paw_prints: Started my Ph.D. in Interdisciplinary Engineering at Northeastern University in Boston!
+:paw_prints: Started my Ph.D. in Interdisciplinary Engineering at Northeastern University in Boston
