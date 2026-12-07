@@ -11,6 +11,7 @@ on:
       - "**.html"
       - "**.js"
       - "**.liquid"
+      - "**.scss"
       - "**/*.md"
       - "**.yml"
       - "Gemfile"
@@ -38,6 +39,7 @@ on:
       - "**.html"
       - "**.js"
       - "**.liquid"
+      - "**.scss"
       - "**/*.md"
       - "**.yml"
       - "Gemfile"
@@ -59,6 +61,12 @@ on:
 
 permissions:
   contents: write
+
+# Run deploys one at a time so an older commit's build can never finish last
+# and overwrite a newer one on gh-pages. Queued runs are superseded by newer ones.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   deploy:
