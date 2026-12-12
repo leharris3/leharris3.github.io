@@ -71,7 +71,11 @@ concurrency:
 jobs:
   deploy:
     # available images: https://github.com/actions/runner-images#available-images
-    runs-on: ubuntu-latest
+    # Pinned rather than ubuntu-latest: when ubuntu-latest moved to 26.04 the
+    # Ruby version we used was unavailable and deploys failed. Bump deliberately.
+    runs-on: ubuntu-24.04
+    # A normal deploy takes a few minutes; fail fast instead of hanging for 6h.
+    timeout-minutes: 15
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v5
@@ -85,25 +89,18 @@ jobs:
         with:
           python-version: "3.13"
           cache: "pip" # caching pip dependencies
-      - name: Update _config.yml ⚙️
-        uses: fjogeleit/yaml-update-action@main
-        with:
-          commitChange: false
-          valueFile: "_config.yml"
-          propertyPath: "giscus.repo"
-          value: ${{ github.repository }}
       - name: Install and Build 🔧
         env:
           # Lets _plugins/github-repo-data.rb use the authenticated API rate
           # limit when fetching the cards for /repositories/.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pip3 install --upgrade nbconvert
+          pip3 install -r requirements.txt
           export JEKYLL_ENV=production
           bundle exec jekyll build
       - name: Purge unused CSS 🧹
         run: |
-          npm install -g purgecss
+          npm install -g purgecss@9.1.0
           purgecss -c purgecss.config.js
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
