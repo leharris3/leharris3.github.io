@@ -37,7 +37,9 @@
             <video
               class="preview z-depth-1 rounded"
               src="{{ preview_src }}"
-              style="width: 100%; height: auto; display: block;"
+              style="width: 100%; height: auto; display: block; cursor: zoom-in;"
+              title="Click to play full screen"
+              onclick="if (document.fullscreenElement) { document.exitFullscreen(); } else if (this.requestFullscreen) { this.requestFullscreen(); } else if (this.webkitEnterFullscreen) { this.webkitEnterFullscreen(); }"
               autoplay
               loop
               muted
