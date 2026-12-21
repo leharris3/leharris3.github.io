@@ -14,10 +14,18 @@ module Jekyll
       end
 
       def digest!
-        [file_name, '?', Digest::MD5.hexdigest(file_contents)].join
+        [file_name, '?', Digest::MD5.hexdigest(file_contents + build_salt)].join
       end
 
       private
+
+      # The deploy runs PurgeCSS after the build, so a stylesheet's served
+      # contents depend on every page's HTML, not only on its source file.
+      # Mixing in the deployed commit gives each deploy fresh stylesheet URLs,
+      # so browsers never pair new HTML with a stale purged copy.
+      def build_salt
+        file_name.end_with?('.css') ? ENV.fetch('GITHUB_SHA', '') : ''
+      end
 
       def directory_files_content
         target_path = File.join(directory, '**', '*')
