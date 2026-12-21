@@ -67,7 +67,7 @@ $$
 
 Now we're ready to define our optimization algorithm.
 
-<div style="background: white; border: 1px solid #ddd; border-radius: 6px; padding: 1.2em 1.5em; max-width: 540px; margin: 1em auto;">
+<div style="border: 1px solid var(--global-divider-color); padding: 1.2em 1.5em; max-width: 540px; margin: 1em auto;">
 
 $$
   \begin{aligned}

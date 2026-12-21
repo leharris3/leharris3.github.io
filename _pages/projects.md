@@ -18,7 +18,7 @@ published: false # remove this line to un-hide the week-in-review listing
   display: flex;
   gap: 1.5rem;
   padding: 0.75rem 0;
-  border-bottom: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-rule-color);
 }
 .wir-item:last-child {
   border-bottom: none;
@@ -28,7 +28,6 @@ published: false # remove this line to un-hide the week-in-review listing
   width: 6rem;
   font-size: 0.85rem;
   color: var(--global-text-color-light);
-  font-family: monospace;
 }
 .wir-content {
   flex-grow: 1;

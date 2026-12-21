@@ -3,7 +3,7 @@
  ******************************************************************************/
 
 d-byline {
-  border-top-color: var(--global-divider-color) !important;
+  border-top-color: var(--global-rule-color) !important;
 }
 
 d-byline h3 {
@@ -19,7 +19,7 @@ d-article d-byline a {
 }
 
 d-article {
-  border-top-color: var(--global-divider-color) !important;
+  border-top-color: var(--global-rule-color) !important;
   p,
   h1,
   h2,
@@ -37,7 +37,7 @@ d-article {
   table,
   table th,
   table td {
-    border-bottom-color: var(--global-divider-color) !important;
+    border-bottom-color: var(--global-rule-color) !important;
   }
   a {
     color: var(--global-theme-color) !important;
@@ -59,7 +59,6 @@ d-article {
     margin-top: 0;
     padding: 8px 12px;
     position: relative;
-    border-radius: 6px;
     display: block;
     margin-bottom: 20px;
     grid-column: text;
@@ -108,7 +107,7 @@ d-article {
         display: block;
         outline: none;
         margin-bottom: 0.8em;
-        color: rgba(0, 0, 0, 0.8);
+        color: var(--global-text-color);
         font-weight: bold;
       }
       ul {
@@ -136,7 +135,7 @@ d-article {
 }
 
 d-appendix {
-  border-top-color: var(--global-divider-color) !important;
+  border-top-color: var(--global-rule-color) !important;
   color: var(--global-distill-app-color) !important;
   h3,
   li,

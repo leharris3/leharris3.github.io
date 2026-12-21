@@ -1,131 +1,77 @@
-/**
- * Rain cursor: a raining cloud emoji that follows the pointer and drips small
- * raindrop emojis. Disabled by default; toggled with the #rain-toggle button in
- * the navbar and remembered in localStorage.
- */
-
 (() => {
-  const STORAGE_KEY = "rain-cursor";
-  const CLOUD = "\u{1F327}️"; // 🌧️
-  const DROP = "\u{1F4A7}"; // 💧
-  const DROP_INTERVAL = 110; // ms between raindrops
-  const DROP_LIFETIME = 1100; // must match the CSS animation duration
-
-  let enabled = false;
-  let container = null;
-  let cloud = null;
-  let pointerX = -100;
-  let pointerY = -100;
-  let cloudX = -100;
-  let cloudY = -100;
-  let hasPointer = false;
-  let frame = null;
-  let dropTimer = null;
-
   const button = document.getElementById("rain-toggle");
-  if (!button) return;
+  const cloud = document.getElementById("rain-cursor");
+  if (!button || !cloud) return;
 
-  const stored = () => {
-    try {
-      return localStorage.getItem(STORAGE_KEY);
-    } catch (e) {
-      return null;
-    }
-  };
+  const storageKey = "rain-cursor";
+  let listeners = null;
+  let frame = null;
+  let x, y;
 
-  const store = (value) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, value);
-    } catch (e) {
-      /* storage unavailable; the toggle still works for this page load */
-    }
-  };
-
-  const onPointerMove = (event) => {
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    if (!hasPointer) {
-      // Avoid a long swoop in from the corner on the first move.
-      cloudX = pointerX;
-      cloudY = pointerY;
-      hasPointer = true;
-    }
-  };
-
-  const spawnDrop = () => {
-    if (!hasPointer) return;
-    const drop = document.createElement("span");
-    drop.className = "rain-cursor-drop";
-    drop.textContent = DROP;
-    drop.style.left = `${cloudX - 2}px`;
-    drop.style.top = `${cloudY + 14}px`;
-    // A little sideways drift so the drops do not fall in a single column.
-    drop.style.setProperty("--rain-drift", `${(Math.random() * 16 - 8).toFixed(1)}px`);
-    container.appendChild(drop);
-    setTimeout(() => drop.remove(), DROP_LIFETIME);
-  };
-
-  const tick = () => {
-    // Ease the cloud toward the pointer so it trails slightly behind.
-    cloudX += (pointerX - cloudX) * 0.35;
-    cloudY += (pointerY - cloudY) * 0.35;
-    cloud.style.transform = `translate3d(${cloudX - 14}px, ${cloudY - 10}px, 0)`;
-    frame = requestAnimationFrame(tick);
-  };
-
-  const enable = () => {
-    if (enabled) return;
-    enabled = true;
-
-    container = document.createElement("div");
-    container.id = "rain-cursor";
-    container.setAttribute("aria-hidden", "true");
-
-    cloud = document.createElement("span");
-    cloud.className = "rain-cursor-cloud";
-    cloud.textContent = CLOUD;
-    cloud.style.transform = "translate3d(-100px, -100px, 0)";
-    container.appendChild(cloud);
-
-    document.body.appendChild(container);
-    document.documentElement.classList.add("rain-cursor-active");
-    document.addEventListener("pointermove", onPointerMove, { passive: true });
-    frame = requestAnimationFrame(tick);
-    dropTimer = setInterval(spawnDrop, DROP_INTERVAL);
-  };
-
-  const disable = () => {
-    if (!enabled) return;
-    enabled = false;
-
-    document.documentElement.classList.remove("rain-cursor-active");
-    document.removeEventListener("pointermove", onPointerMove);
-    cancelAnimationFrame(frame);
-    clearInterval(dropTimer);
+  // Position the emoji on the click point. Only the rain trails behind.
+  function render() {
     frame = null;
-    dropTimer = null;
-    hasPointer = false;
-
-    container.remove();
-    container = null;
-    cloud = null;
-  };
-
-  const apply = (on) => {
-    button.setAttribute("aria-pressed", on ? "true" : "false");
-    if (on) {
-      enable();
-    } else {
-      disable();
+    cloud.style.setProperty("--pointer", `translate3d(${x}px, ${y}px, 0)`);
+    if (cloud.hidden) {
+      cloud.hidden = false;
+      document.documentElement.classList.add("rain-cursor-active");
     }
-  };
+  }
 
-  button.addEventListener("click", () => {
-    const on = !enabled;
-    store(on ? "on" : "off");
-    apply(on);
+  function follow(event) {
+    if (event.isPrimary === false) return;
+    x = event.clientX;
+    y = event.clientY;
+    if (frame === null) frame = requestAnimationFrame(render);
+  }
+
+  function hide() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    cloud.hidden = true;
+    document.documentElement.classList.remove("rain-cursor-active");
+  }
+
+  function setEnabled(enabled) {
+    button.setAttribute("aria-pressed", String(enabled));
+    if (!enabled) {
+      listeners.abort();
+      listeners = null;
+      hide();
+      return;
+    }
+
+    listeners = new AbortController();
+    const options = { passive: true, signal: listeners.signal };
+    document.addEventListener("pointermove", follow, options);
+    document.addEventListener("pointerdown", follow, options);
+    document.addEventListener(
+      "pointerup",
+      (event) => {
+        if (event.pointerType === "touch" && event.isPrimary) hide();
+      },
+      options
+    );
+    document.documentElement.addEventListener("pointerleave", hide, options);
+    document.addEventListener("pointercancel", hide, options);
+    document.addEventListener("visibilitychange", hide, options);
+    window.addEventListener("blur", hide, options);
+  }
+
+  button.addEventListener("click", (event) => {
+    const enabled = !listeners;
+    setEnabled(enabled);
+    if (enabled && event.detail && event.pointerType !== "touch") follow(event);
+    try {
+      localStorage.setItem(storageKey, enabled ? "on" : "off");
+    } catch (error) {
+      // The control still works when browser storage is blocked.
+    }
   });
 
-  // Off by default: only a previously stored "on" turns the cursor on.
-  apply(stored() === "on");
+  try {
+    if (localStorage.getItem(storageKey) === "on") setEnabled(true);
+  } catch (error) {
+    // Off by default.
+  }
 })();

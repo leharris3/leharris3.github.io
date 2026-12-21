@@ -114,10 +114,10 @@
               </button>
             </li>
           {% endif %}
-          <!-- Toggle raindrop cursor -->
+          <!-- Rain cursor -->
           <li class="toggle-container">
-            <button id="rain-toggle" title="Toggle rain cursor" aria-pressed="false">
-              <i class="ti ti-cloud-rain" id="rain-toggle-icon"></i>
+            <button type="button" id="rain-toggle" title="Toggle rain cursor" aria-label="Rain cursor" aria-pressed="false">
+              <i class="ti ti-cloud-rain" id="rain-toggle-icon" aria-hidden="true"></i>
             </button>
           </li>
           {% if site.enable_darkmode %}
@@ -143,3 +143,4 @@
     </progress>
   {% endif %}
 </header>
+{% include rain_cursor.liquid %}

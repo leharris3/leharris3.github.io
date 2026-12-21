@@ -1,6 +1,37 @@
+// Copy only the filtered BibTeX, without syntax markup or button text.
+document.querySelectorAll(".copy-bibtex").forEach((button) => {
+  const panel = button.closest(".bibtex");
+  const code = panel.querySelector("code");
+  const status = panel.querySelector('[role="status"]');
+  const icon = button.querySelector("i");
+  let reset;
+
+  button.addEventListener("click", async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      icon.className = "fa-solid fa-check";
+      status.classList.add("sr-only");
+      status.textContent = "BibTeX citation copied.";
+    } catch (error) {
+      // Make manual copying easy when clipboard access is unavailable.
+      window.getSelection().selectAllChildren(code);
+      icon.className = "fa-regular fa-copy";
+      status.classList.remove("sr-only");
+      status.textContent = "Citation selected. Use your device’s Copy command.";
+    }
+
+    reset = setTimeout(() => {
+      icon.className = "fa-regular fa-copy";
+      status.textContent = "";
+    }, 3000);
+  });
+});
+
 // create element for copy button in code blocks
 var codeBlocks = document.querySelectorAll("pre");
 codeBlocks.forEach(function (codeBlock) {
+  if (codeBlock.closest(".bibtex")) return;
   if (
     (codeBlock.querySelector("pre:not(.lineno)") || codeBlock.querySelector("code")) &&
     codeBlock.querySelector("code:not(.language-chartjs)") &&

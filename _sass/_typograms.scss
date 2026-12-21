@@ -25,10 +25,7 @@
   .diagram text,
   .glyph,
   .debug text {
-    /** font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace; **/
-    font-family:
-      Iosevka Fixed,
-      monospace;
+    font-family: inherit;
     font-size: 3em;
     text-anchor: middle;
     alignment-baseline: central;

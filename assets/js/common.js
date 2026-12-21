@@ -1,20 +1,35 @@
+// Switch in place so videos keep playing and neither direction needs a transition.
+document.querySelectorAll(".preview-toggle").forEach((toggle) => {
+  const close = () => toggle.setAttribute("aria-expanded", "false");
+  toggle.addEventListener("click", () => {
+    toggle.focus({ preventScroll: true });
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  toggle.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (!event.repeat) toggle.click();
+    }
+  });
+  toggle.addEventListener("blur", close);
+});
+
+// Keep a paper's disclosure buttons in sync when switching panels.
+document.querySelectorAll(".publications .links").forEach((links) => {
+  const toggles = links.querySelectorAll("button[aria-controls]");
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      toggles.forEach((button) => {
+        const open = button === toggle && button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(open));
+        document.getElementById(button.getAttribute("aria-controls")).classList.toggle("open", open);
+      });
+    });
+  });
+});
+
 $(document).ready(function () {
-  // add toggle functionality to abstract, award and bibtex buttons
-  $("a.abstract").click(function () {
-    $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.award").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
-  });
   $("a").removeClass("waves-effect waves-light");
 
   // bootstrap-toc
