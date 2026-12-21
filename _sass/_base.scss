@@ -41,7 +41,7 @@ strong {
 }
 
 hr {
-  border-top: 1px solid var(--global-rule-color);
+  border-top: 1px solid var(--global-divider-color);
 }
 
 table {
@@ -207,7 +207,7 @@ ul.task-list input[type="checkbox"] {
 // Navbar customization
 
 .navbar {
-  border-bottom: 1px solid var(--global-rule-color);
+  border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
 }
 
@@ -224,7 +224,7 @@ ul.task-list input[type="checkbox"] {
   }
 
   .dropdown-divider {
-    border-top: 1px solid var(--global-rule-color) !important;
+    border-top: 1px solid var(--global-divider-color) !important;
   }
 }
 
@@ -535,7 +535,7 @@ html.rain-cursor-active * {
 
 // Footer
 footer.fixed-bottom {
-  border-top: 1px solid var(--global-rule-color);
+  border-top: 1px solid var(--global-divider-color);
   background-color: var(--global-footer-bg-color);
   font-size: 0.75rem;
 
@@ -557,7 +557,7 @@ footer.fixed-bottom {
 }
 
 footer.sticky-bottom {
-  border-top: 1px solid var(--global-rule-color);
+  border-top: 1px solid var(--global-divider-color);
   padding-top: 40px;
   padding-bottom: 40px;
   font-size: 0.9rem;
@@ -708,7 +708,7 @@ footer.sticky-bottom {
 // Blog
 
 .header-bar {
-  border-bottom: 1px solid var(--global-rule-color);
+  border-bottom: 1px solid var(--global-divider-color);
   text-align: center;
   padding-top: 2rem;
   padding-bottom: 3rem;
@@ -720,7 +720,7 @@ footer.sticky-bottom {
 }
 
 .tag-category-list {
-  border-bottom: 1px solid var(--global-rule-color);
+  border-bottom: 1px solid var(--global-divider-color);
   text-align: center;
   padding-top: 1rem;
 
@@ -750,7 +750,7 @@ footer.sticky-bottom {
   padding: 0;
 
   li {
-    border-bottom: 1px solid var(--global-rule-color);
+    border-bottom: 1px solid var(--global-divider-color);
     list-style: none;
     padding-top: 2rem;
     padding-bottom: 2rem;
@@ -841,7 +841,7 @@ footer.sticky-bottom {
 
   h2.category {
     color: var(--global-text-color);
-    border-bottom: 1px solid var(--global-rule-color);
+    border-bottom: 1px solid var(--global-divider-color);
     padding-top: 0.5rem;
     margin-top: 2rem;
     margin-bottom: 1rem;
@@ -876,7 +876,7 @@ html:has(.preview-toggle[aria-expanded="true"]) {
 
   h2.bibliography {
     color: var(--global-text-color);
-    border-top: 1px solid var(--global-rule-color);
+    border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
     text-align: right;
@@ -1428,7 +1428,7 @@ ninja-keys::part(ninja-input-wrapper) {
   }
 
   > li + li {
-    border-top: 1px solid var(--global-rule-color);
+    border-top: 1px solid var(--global-text-color);
   }
 
   time {
@@ -1475,7 +1475,7 @@ ninja-keys::part(ninja-input-wrapper) {
     tr + tr {
       th,
       td {
-        border-top: 1px solid var(--global-rule-color);
+        border-top: 1px solid var(--global-news-border-color);
       }
     }
 
@@ -1601,7 +1601,7 @@ ninja-keys::part(ninja-input-wrapper) {
 
   .popover-header {
     color: var(--global-text-color); // Header text color
-    border-bottom: 1px solid var(--global-rule-color);
+    border-bottom: 1px solid var(--global-divider-color);
   }
 
   .popover-body {

@@ -18,7 +18,7 @@ published: false # remove this line to un-hide the week-in-review listing
   display: flex;
   gap: 1.5rem;
   padding: 0.75rem 0;
-  border-bottom: 1px solid var(--global-rule-color);
+  border-bottom: 1px solid var(--global-divider-color);
 }
 .wir-item:last-child {
   border-bottom: none;

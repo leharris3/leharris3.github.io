@@ -7,8 +7,6 @@
   --global-text-color: #{$black-color};
   --global-theme-color: #003b80;
   --global-divider-color: rgba(0, 0, 0, 0.16);
-  // Horizontal rules and separators use the ink color: black here, white in dark mode.
-  --global-rule-color: var(--global-text-color);
   --global-code-bg-color: #f4f6f9;
   --global-card-bg-color: var(--global-bg-color);
 
