@@ -1,0 +1,161 @@
+{% assign mrms = '/assets/mrms-map/' | relative_url %}
+{% assign seasons = 'DJF,MAM,JJA,SON' | split: ',' %}
+<link rel="stylesheet" href="{{ mrms | append: 'map.css' | bust_file_cache }}">
+<figure
+  class="mrms"
+  data-base="{{ mrms | append: 'base.bin' | bust_file_cache }}"
+  data-first="{{ mrms | append: 'months-a.bin' | bust_file_cache }}"
+  data-second="{{ mrms | append: 'months-b.bin' | bust_file_cache }}"
+  data-terrain="{{ mrms | append: 'terrain.webp' | bust_file_cache }}"
+  data-engine="{{ mrms | append: 'engine.wasm' | bust_file_cache }}"
+  data-worker="{{ mrms | append: 'worker.js' | bust_file_cache }}"
+  data-series="{{ mrms }}series/"
+  data-still="{{ mrms | append: 'still.webp' | bust_file_cache }}"
+>
+  <div class="mrms-top">
+    <div class="mrms-metrics" role="radiogroup" aria-label="Metric">
+      <button type="button" role="radio" aria-checked="true" data-metric="0">MBR<span></span></button>
+      <button type="button" role="radio" aria-checked="false" data-metric="1">CC<span></span></button>
+      <button type="button" role="radio" aria-checked="false" data-metric="2">RMSE<span></span></button>
+    </div>
+    <div class="mrms-layers">
+      <button type="button" aria-pressed="true" aria-label="Gauges" data-layer="dots">
+        <svg viewBox="0 0 20 20">
+          <circle cx="5" cy="5" r="2" />
+          <circle cx="14" cy="4" r="2" />
+          <circle cx="10" cy="10.5" r="2" />
+          <circle cx="4" cy="15.5" r="2" />
+          <circle cx="16" cy="15" r="2" />
+        </svg>
+      </button>
+      <button type="button" aria-pressed="true" aria-label="Fill" data-layer="fill">
+        <svg viewBox="0 0 20 20">
+          <path d="M2 2h16v16H2z" opacity=".25" />
+          <path d="M2 18V9c3-3 6 1 9-1s4-5 7-6v16z" />
+        </svg>
+      </button>
+      <button type="button" aria-label="Zoom out" data-zoom="out">
+        <svg viewBox="0 0 20 20">
+          <path d="M3 9h14v2H3z" />
+        </svg>
+      </button>
+      <button type="button" aria-label="Zoom in" data-zoom="in">
+        <svg viewBox="0 0 20 20">
+          <path d="M9 3h2v14H9zM3 9h14v2H3z" />
+        </svg>
+      </button>
+      <button type="button" class="mrms-about" aria-expanded="false" aria-label="Sources">
+        <svg viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.9 8.4h2.2v6.8H8.9zM10 4.6a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="mrms-view">
+    <canvas class="mrms-canvas" tabindex="0" role="application" aria-label="Map"></canvas>
+    <output class="mrms-tip" hidden></output>
+    <div class="mrms-legend">
+      <canvas class="mrms-bar" role="img" aria-label="Colour scale"></canvas>
+      <div class="mrms-key">
+        <span>
+          <svg viewBox="0 0 12 12">
+            <circle cx="6" cy="6" r="4" />
+          </svg>
+          GHCNh</span
+        >
+        <span>
+          <svg viewBox="0 0 12 12">
+            <path d="M2.5 2.5h7v7h-7z" />
+          </svg>
+          ASOS</span
+        >
+        <span>
+          <svg viewBox="0 0 12 12">
+            <path d="M6 1l5 5-5 5-5-5z" />
+          </svg>
+          HADS</span
+        >
+        <span>
+          <svg viewBox="0 0 12 12">
+            <circle cx="6" cy="6" r="4.5" />
+          </svg>
+          No estimate</span
+        >
+      </div>
+    </div>
+    <section class="mrms-sources" aria-label="Sources" hidden>
+      <dl>
+        <dt>Radar</dt>
+        <dd>
+          MRMS RadarOnly_QPE_01H, <a href="https://registry.opendata.aws/noaa-mrms-pds">NOAA archive on AWS</a>.<br>
+          Zhang, J., and Coauthors, 2016: Multi-Radar Multi-Sensor (MRMS) Quantitative Precipitation Estimation: Initial Operating Capabilities.
+          <i>Bull. Amer. Meteor. Soc.</i>, <b>97</b>, 621–638,
+          <a href="https://doi.org/10.1175/BAMS-D-14-00174.1">https://doi.org/10.1175/BAMS-D-14-00174.1</a>.
+        </dd>
+        <dt>Gauges</dt>
+        <dd>
+          GHCNh: Menne, M. J., and Coauthors, 2023: Global Historical Climatology Network-Hourly (GHCNh). NOAA National Centers for Environmental
+          Information, <a href="https://doi.org/10.25921/jp3d-3v19">https://doi.org/10.25921/jp3d-3v19</a>.<br>
+          ASOS, HADS, and COOP: Iowa Environmental Mesonet, Iowa State University,
+          <a href="https://mesonet.agron.iastate.edu">https://mesonet.agron.iastate.edu</a>.
+        </dd>
+        <dt>Terrain</dt>
+        <dd>
+          NOAA National Centers for Environmental Information, 2022: ETOPO 2022 15 Arc-Second Global Relief Model.
+          <a href="https://doi.org/10.25921/fd45-gt74">https://doi.org/10.25921/fd45-gt74</a>.
+        </dd>
+        <dt>Borders</dt>
+        <dd>Made with Natural Earth, <a href="https://www.naturalearthdata.com">https://www.naturalearthdata.com</a>.</dd>
+      </dl>
+    </section>
+    <section class="mrms-gauge" hidden>
+      <dl>
+        <div>
+          <dt>Gauge</dt>
+          <dd class="mrms-id"></dd>
+        </div>
+        <div>
+          <dt>Network</dt>
+          <dd class="mrms-net"></dd>
+        </div>
+        <div>
+          <dt>Elevation</dt>
+          <dd class="mrms-elevation"></dd>
+        </div>
+        <div>
+          <dt>Data</dt>
+          <dd>Hourly rainfall accumulations</dd>
+        </div>
+      </dl>
+      <button type="button" class="mrms-close" aria-label="Close">
+        <svg viewBox="0 0 20 20">
+          <path d="M5.4 4 10 8.6 14.6 4 16 5.4 11.4 10l4.6 4.6-1.4 1.4L10 11.4 5.4 16 4 14.6 8.6 10 4 5.4z" />
+        </svg>
+      </button>
+      <canvas class="mrms-chart" role="img" aria-label="Gauge and MRMS totals"></canvas>
+      <canvas class="mrms-scatter" role="img" aria-label="Gauge against MRMS"></canvas>
+    </section>
+  </div>
+  <div class="mrms-time">
+    <button type="button" class="mrms-play" aria-pressed="false" aria-label="Play">
+      <svg viewBox="0 0 20 20">
+        <path class="mrms-go" d="M4 2l13 8-13 8z" /><path class="mrms-halt" d="M4 3h4v14H4zM12 3h4v14h-4z" />
+      </svg>
+    </button>
+    <div class="mrms-track">
+      <output class="mrms-when"></output>
+      <div class="mrms-window"></div>
+      <div class="mrms-handle" role="slider" tabindex="0" aria-label="From" aria-valuemin="0" aria-valuemax="68"></div>
+      <div class="mrms-handle" role="slider" tabindex="0" aria-label="To" aria-valuemin="0" aria-valuemax="68"></div>
+      {% for year in (2021..2026) -%}
+        <span class="mrms-year">{{ year }}</span>
+      {%- endfor %}
+    </div>
+    <div class="mrms-seasons">
+      {% for season in seasons %}
+        <button type="button" aria-pressed="false" data-season="{{ season }}">{{ season }}</button>
+      {% endfor %}
+    </div>
+  </div>
+</figure>
+<script defer src="{{ mrms | append: 'map.js' | bust_file_cache }}"></script>

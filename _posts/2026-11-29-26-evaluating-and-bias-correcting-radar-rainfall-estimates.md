@@ -28,6 +28,8 @@ We evaluated hourly MRMS rainfall accumulations against three gauge networks, th
 
 % Fig. 4: per-season MBR (DJF, MAM, JJA, SON)
 
+{% include mrms_map.liquid %}
+
 ##### How does the MRMS dataset handle Virga (sub-cloud evaporation?)
 
 % Fig. 5: D* by sub-region

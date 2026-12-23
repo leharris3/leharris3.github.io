@@ -1,0 +1,418 @@
+.mrms {
+  --mrms-paper: var(--global-bg-color, #fff);
+  --mrms-radar: #d9660a;
+  --mrms-none: #a3a9ae;
+  --mrms-faint: color-mix(in srgb, currentColor 55%, transparent);
+  color: var(--global-text-color, #000);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  margin: 2rem 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html[data-theme="dark"] .mrms {
+  --mrms-radar: #ee8420;
+  --mrms-none: #5f646a;
+}
+.mrms button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+.mrms svg {
+  display: block;
+  fill: currentColor;
+  height: 20px;
+  width: 20px;
+}
+.mrms :focus-visible {
+  outline: 2px solid var(--global-theme-color, #003b80);
+  outline-offset: 2px;
+}
+.mrms [hidden] {
+  display: none !important;
+}
+
+/* metric, colour scale, layers */
+.mrms-top {
+  align-items: flex-start;
+  display: flex;
+  gap: 1.25rem;
+  height: 2.6rem;
+}
+.mrms-metrics,
+.mrms-seasons {
+  display: flex;
+  gap: 1.1rem;
+}
+.mrms-metrics {
+  flex: 1;
+  font-size: 1.05rem;
+}
+.mrms-metrics button,
+.mrms-seasons button,
+.mrms-layers button {
+  color: var(--mrms-faint);
+  min-height: 24px;
+}
+.mrms-metrics button {
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+.mrms-metrics button[aria-checked="true"] {
+  border-color: currentColor;
+}
+.mrms button[aria-checked="true"],
+.mrms button[aria-pressed="true"],
+.mrms button:hover,
+.mrms-metrics span {
+  color: var(--global-text-color, #000);
+}
+.mrms-metrics span:not(:empty) {
+  margin-left: 0.4em;
+}
+.mrms-layers {
+  display: flex;
+  gap: 0.6rem;
+}
+.mrms-layers button {
+  padding: 2px;
+}
+.mrms-layers button[aria-pressed="false"] {
+  opacity: 0.45;
+}
+.mrms-layers [data-zoom="out"] {
+  margin-left: 0.6rem;
+}
+.mrms-layers [data-zoom] {
+  color: inherit;
+}
+.mrms-layers :disabled {
+  cursor: default;
+  opacity: 0.25;
+}
+
+/* map */
+.mrms-view {
+  position: relative;
+}
+.mrms-canvas {
+  aspect-ratio: 4705.7 / 2960.4;
+  cursor: grab;
+  display: block;
+  opacity: 0;
+  touch-action: pan-y;
+  transition: opacity 0.25s;
+  width: 100%;
+}
+.mrms-ready .mrms-canvas {
+  opacity: 1;
+}
+.mrms > img {
+  aspect-ratio: 4705.7 / 2960.4;
+  display: block;
+  width: 100%;
+}
+/* waiting on the network */
+.mrms-ready.mrms-late-select .mrms-canvas {
+  opacity: 0.4;
+}
+.mrms-gauge > *,
+.mrms-metrics span {
+  transition: opacity 0.1s;
+}
+.mrms-late-gauge .mrms-gauge > :not(.mrms-close),
+.mrms-late-gauge .mrms-metrics span {
+  opacity: 0;
+}
+.mrms-canvas:active {
+  cursor: grabbing;
+}
+.mrms-tip {
+  background: var(--mrms-paper);
+  border: 1px solid currentColor;
+  left: 0;
+  margin: -2.4rem 0 0 -1.4rem;
+  min-width: 2.8rem;
+  padding: 2px 6px;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  top: 0;
+  white-space: nowrap;
+}
+.mrms-legend {
+  background: var(--mrms-paper);
+  bottom: 0;
+  font-size: 12px;
+  left: 0;
+  padding: 4px 0 6px;
+  position: absolute;
+  width: 18rem;
+}
+.mrms-bar {
+  display: block;
+  height: 42px;
+  width: 100%;
+}
+.mrms-open .mrms-legend {
+  bottom: 56%;
+}
+.mrms-key {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+.mrms-key span {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+}
+.mrms-key svg {
+  fill: none;
+  height: 12px;
+  stroke: currentColor;
+  width: 12px;
+}
+.mrms-key span:last-child svg {
+  fill: var(--mrms-none);
+}
+
+/* sources */
+.mrms-layers .mrms-about {
+  color: inherit;
+  margin-left: 0.6rem;
+}
+.mrms-sources {
+  background: var(--mrms-paper);
+  border: 1px solid currentColor;
+  line-height: 1.45;
+  max-width: 100%;
+  padding: 0.9rem 1.1rem;
+  position: absolute;
+  right: 0;
+  top: 0;
+  user-select: text;
+  -webkit-user-select: text;
+  width: 38rem;
+  z-index: 2;
+}
+.mrms-sources dl {
+  display: grid;
+  gap: 0.7rem 1rem;
+  grid-template-columns: auto 1fr;
+  margin: 0;
+}
+.mrms-sources dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.mrms-sources a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* one gauge */
+.mrms-gauge {
+  background: var(--mrms-paper);
+  border-top: 1px solid currentColor;
+  bottom: 0;
+  display: grid;
+  gap: 0 1rem;
+  grid-template: auto 1fr / 1fr 15rem;
+  height: 56%;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+.mrms-gauge dl {
+  display: flex;
+  gap: 1.5rem;
+  grid-column: 1 / -1;
+  margin: 0.5rem 0 0;
+}
+.mrms-gauge dl div {
+  display: flex;
+  gap: 0.4em;
+}
+.mrms-gauge dt {
+  font-weight: inherit;
+}
+.mrms-gauge dt::after {
+  content: ":";
+}
+.mrms-gauge dd {
+  margin: 0;
+}
+.mrms-close {
+  position: absolute;
+  right: 0;
+  top: 5px;
+}
+.mrms-close svg {
+  padding: 1px;
+}
+.mrms-chart,
+.mrms-scatter {
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+}
+.mrms-chart {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* time */
+.mrms-time {
+  align-items: flex-end;
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+.mrms-play {
+  margin-bottom: 13px;
+}
+.mrms-play[aria-pressed="false"] .mrms-halt,
+.mrms-play[aria-pressed="true"] .mrms-go {
+  display: none;
+}
+.mrms-track {
+  cursor: pointer;
+  flex: 1;
+  height: 58px;
+  position: relative;
+  touch-action: pan-y;
+}
+.mrms-track::before {
+  background: currentColor;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 33px;
+}
+.mrms-window {
+  background: currentColor;
+  clip-path: inset(0 calc((1 - var(--to, 1)) * 100%) 0 calc(var(--from, 0) * 100%));
+  height: 5px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 31px;
+}
+.mrms-handle {
+  background: currentColor;
+  cursor: ew-resize;
+  height: 17px;
+  left: calc(var(--from, 0) * 100% - 4px);
+  position: absolute;
+  top: 25px;
+  width: 8px;
+}
+.mrms-handle ~ .mrms-handle {
+  left: calc(var(--to, 1) * 100% - 4px);
+}
+.mrms-when {
+  left: 50%;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.mrms-year {
+  font-size: 0.78rem;
+  padding-top: 13px;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  top: 31px;
+}
+.mrms-year ~ .mrms-year::before {
+  background: currentColor;
+  content: "";
+  height: 5px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 1px;
+}
+.mrms-seasons {
+  margin-bottom: 10px;
+}
+.mrms-seasons button {
+  border-bottom: 2px solid transparent;
+}
+.mrms-seasons button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+
+@media (max-width: 640px) {
+  .mrms-top,
+  .mrms-time {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0.6rem;
+  }
+  .mrms-top {
+    column-gap: 0.5rem;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+  }
+  .mrms-metrics {
+    flex: none;
+    font-size: 0.88rem;
+    gap: 0.6rem;
+  }
+  .mrms-layers {
+    gap: 0.4rem;
+  }
+  .mrms-layers .mrms-about {
+    margin-left: 0;
+  }
+  .mrms-layers [data-zoom] {
+    display: none;
+  }
+  .mrms-legend {
+    margin: 0 auto;
+    max-width: 100%;
+    position: relative;
+    width: 20rem;
+  }
+  .mrms-seasons {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .mrms-gauge {
+    grid-template: auto 230px 240px / 1fr;
+    height: auto;
+    position: relative;
+  }
+  .mrms-gauge dl {
+    margin-bottom: 0.6rem;
+  }
+  .mrms-gauge dl div {
+    display: block;
+  }
+  .mrms-gauge dt {
+    font-size: 0.78rem;
+  }
+  .mrms-gauge dt::after {
+    content: none;
+  }
+  .mrms-sources dl {
+    display: block;
+  }
+  .mrms-sources dd + dt {
+    margin-top: 0.7rem;
+  }
+  .mrms-scatter {
+    justify-self: center;
+    width: 250px;
+  }
+}
