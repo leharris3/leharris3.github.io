@@ -1,3 +1,13 @@
+// Give a BibTeX block in a post the same copy button as on the publications page.
+document.querySelectorAll("div.language-bibtex").forEach((block) => {
+  block.classList.add("bibtex");
+  block.insertAdjacentHTML(
+    "afterbegin",
+    '<button type="button" class="copy-bibtex" aria-label="Copy BibTeX citation" title="Copy BibTeX citation"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>'
+  );
+  block.insertAdjacentHTML("beforeend", '<div class="sr-only" role="status"></div>');
+});
+
 // Copy only the filtered BibTeX, without syntax markup or button text.
 document.querySelectorAll(".copy-bibtex").forEach((button) => {
   const panel = button.closest(".bibtex");

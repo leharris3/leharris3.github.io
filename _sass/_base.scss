@@ -849,6 +849,49 @@ footer.sticky-bottom {
   }
 }
 
+// A BibTeX entry in a box with a copy button
+@mixin bibtex-box {
+  position: relative;
+
+  pre {
+    padding-right: 3rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .copy-bibtex {
+    position: absolute;
+    right: 0.25rem;
+    top: 0.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--global-theme-color);
+    background: transparent;
+    border: 1px solid transparent;
+    font-size: 1rem;
+    cursor: pointer;
+
+    &:hover {
+      border-color: currentColor;
+    }
+  }
+}
+
+div.language-bibtex {
+  @include bibtex-box;
+  background-color: var(--global-code-bg-color);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+
+  pre {
+    font-size: 1em;
+    line-height: 1.4em;
+    margin: 0;
+    padding: 10px 3rem 10px 10px;
+  }
+}
+
 // Publications
 
 html:has(.preview-toggle[aria-expanded="true"]) {
@@ -997,34 +1040,10 @@ html:has(.preview-toggle[aria-expanded="true"]) {
       }
 
       .bibtex.hidden {
-        position: relative;
+        @include bibtex-box;
 
         &:not(.open) {
           visibility: hidden;
-        }
-
-        pre {
-          padding-right: 3rem;
-          white-space: pre-wrap;
-          overflow-wrap: anywhere;
-          text-align: left;
-        }
-
-        .copy-bibtex {
-          position: absolute;
-          right: 0.25rem;
-          top: 0.25rem;
-          width: 2.25rem;
-          height: 2.25rem;
-          color: var(--global-theme-color);
-          background: transparent;
-          border: 1px solid transparent;
-          font-size: 1rem;
-          cursor: pointer;
-
-          &:hover {
-            border-color: currentColor;
-          }
         }
       }
 
