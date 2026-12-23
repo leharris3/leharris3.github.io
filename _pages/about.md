@@ -16,14 +16,23 @@ selected_papers: true
 social: true
 ---
 
-👋 Hello! I am a first-year Ph.D. in the Department of Civil and Environmental Engineering at Northeastern University, advised by [Auroop Ganguly](https://sdslab.io/), where I am fortunate to be supported by an Alsaif Fellowship. Currently my work concerns remote observations of precipitation—their flaws and their applications. My research questions are fairly simple:
+👋 Hello! I am a first-year Ph.D. studying hydrology in the Department of Civil and Environmental Engineering at Northeastern University advised by [Auroop Ganguly](https://sdslab.io/), where I am fortunate to be supported by an Alsaif Fellowship. Currently my work broadly concerns precipitation observing systems—their flaws and their applications. My research questions are fairly simple.
+
+1. Did it rain?
+  * Statistical characterization of errors and uncertainty in precipitation retrievals and gridded quantitative precipitation estimates (QPEs), particularly products developed with [ground radar networks](https://mrms.nssl.noaa.gov/).
+2. Will it rain (soon)?
+  * Short-term precipitation forecasting (nowcasting) with machine learning in physically challenging settings (e.g., mountainous terrain, extremes).
+
+An overarching interest of mine is the question of *if*, and if so, *how*, machine learning techniques can improve our observations, models, and perhaps most tenuously our *understanding* of the hydrologic cycle. If you have answers (or if you'd just like to chat 🙂) send me an email using the mail icon below!
+
+<!-- 👋 Hello! I am a first-year Ph.D. in the Department of Civil and Environmental Engineering at Northeastern University, advised by [Auroop Ganguly](https://sdslab.io/), where I am fortunate to be supported by an Alsaif Fellowship. Currently my work concerns remote observations of precipitation—their flaws and their applications. My research questions are fairly simple:
 
 1. Did it rain?
   * Identifying and quantifying sources of uncertainty in rainfall retrievals, particularly those developed for [ground radar networks](https://mrms.nssl.noaa.gov/).
 2. Will it rain (soon)?
   * Nowcasting precipitation with machine learning in physically challenging settings (e.g., extremes).
 
-An overarching interest of mine is the question of *if*, and if so, *how*, machine learning techniques can help create new knowledge of the Earth system. If you have any answers (or if you just want to chat 🙂) send me an email using the mail icon below!
+An overarching interest of mine is the question of *if*, and if so, *how*, machine learning techniques can help create new knowledge of the Earth system. If you have any answers (or if you just want to chat 🙂) send me an email using the mail icon below! -->
 
 
 <!-- # <code>somewhere in Austin, TX...</code> -->
