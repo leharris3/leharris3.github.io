@@ -9,11 +9,9 @@
   color: "#009f36"
 
 "arXiv":
-  url: https://arxiv.org/
   color: "#b31b1b"
 
 "SPIE":
-  url: https://spie.org/
   color: "#000000"
 
 "NeurIPS Competition":
